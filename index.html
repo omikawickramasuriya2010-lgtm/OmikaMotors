@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="BMW — The Ultimate Driving Machine. Explore flagship sedans, M Performance coupes, luxury SUVs, and all-electric BMW i models with an interactive configurator."
+  />
+  <title>BMW — The Ultimate Driving Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="BMW Home">
+        <svg class="bmw-roundel" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <circle cx="32" cy="32" r="30.5" fill="#0d0f12" stroke="#dce1e8" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="20.5" fill="#ffffff" stroke="#b9c2cf" stroke-width="1" />
+          <path d="M32 32 L32 12 A20 20 0 0 0 12 32 Z" fill="#1c69d4" />
+          <path d="M32 32 L52 32 A20 20 0 0 1 32 52 Z" fill="#1c69d4" />
+          <line x1="32" y1="11.5" x2="32" y2="52.5" stroke="#ffffff" stroke-width="1.4" />
+          <line x1="11.5" y1="32" x2="52.5" y2="32" stroke="#ffffff" stroke-width="1.4" />
+          <circle cx="32" cy="32" r="20.5" fill="none" stroke="#dce1e8" stroke-width="1.2" />
+          <text x="32" y="9.2" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4">BMW</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">BMW</span>
+          <span class="brand-sub">Sheer Driving Pleasure</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#models" class="nav-link">Models</a>
+        <a href="#electric" class="nav-link">Electric</a>
+        <a href="#configurator" class="nav-link">Configurator</a>
+        <a href="#m-performance" class="nav-link">M Performance</a>
+        <a href="#heritage" class="nav-link">Heritage</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="navTestDriveBtn">
+          Book Test Drive
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#models" class="mobile-link">Models</a>
+      <a href="#electric" class="mobile-link">Electric</a>
+      <a href="#configurator" class="mobile-link">Configurator</a>
+      <a href="#m-performance" class="mobile-link">M Performance</a>
+      <a href="#heritage" class="mobile-link">Heritage</a>
+      <button type="button" class="btn btn-primary btn-block" id="mobileTestDriveBtn">
+        Book Test Drive
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero" aria-label="Featured BMW Vehicles">
+      <div class="hero-media">
+        <img
+          src="assets/hero-m4.jpg"
+          alt="BMW M4 Competition coupe at twilight"
+          class="hero-img active"
+          id="heroImage"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="m-stripe" aria-hidden="true">
+            <span class="s-sky"></span>
+            <span class="s-blue"></span>
+            <span class="s-red"></span>
+          </div>
+          <p class="eyebrow" id="heroEyebrow">M Performance Flagship</p>
+          <h1 class="hero-title" id="heroTitle">The New BMW M4 Competition</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Precision-engineered M TwinPower Turbo dynamics sculpted for the apex,
+            paired with effortless daily composure.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#configurator" class="btn btn-primary btn-lg" id="heroConfigureBtn">
+              Configure Yours
+            </a>
+            <button type="button" class="btn btn-ghost btn-lg" id="heroSpecsBtn">
+              View Specifications
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-metrics" id="heroMetrics" aria-live="polite">
+            <div class="metric-item">
+              <span class="metric-value" id="heroStatPower">523 hp</span>
+              <span class="metric-label">Output</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value" id="heroStatAccel">3.4 s</span>
+              <span class="metric-label">0–100 km/h</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value" id="heroStatPrice">$83,200</span>
+              <span class="metric-label">Starting MSRP</span>
+            </div>
+          </div>
+
+          <div class="hero-switcher" role="tablist" aria-label="Featured models">
+            <button type="button" class="hero-tab active" data-slide="0" role="tab" aria-selected="true">
+              <span class="tab-index">01</span>
+              <span class="tab-name">M4 Competition</span>
+            </button>
+            <button type="button" class="hero-tab" data-slide="1" role="tab" aria-selected="false">
+              <span class="tab-index">02</span>
+              <span class="tab-name">i7 xDrive60</span>
+            </button>
+            <button type="button" class="hero-tab" data-slide="2" role="tab" aria-selected="false">
+              <span class="tab-index">03</span>
+              <span class="tab-name">X5 M60i</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-progress-track" aria-hidden="true">
+        <div class="hero-progress-bar" id="heroProgressBar"></div>
+      </div>
+    </section>
+
+    <!-- Model Lineup Explorer -->
+    <section class="section section-light" id="models">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow eyebrow-dark">The 2026 Lineup</p>
+            <h2 class="section-title">Explore All Models</h2>
+          </div>
+          <p class="section-desc">
+            From zero-emission executive flagships to track-bred M coupes, discover
+            the precision-engineered vehicle tailored to your drive.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter BMW models by category">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Models</button>
+            <button type="button" class="filter-pill" data-filter="electric" role="tab" aria-selected="false">Electric (i)</button>
+            <button type="button" class="filter-pill" data-filter="m-performance" role="tab" aria-selected="false">M Performance</button>
+            <button type="button" class="filter-pill" data-filter="suv" role="tab" aria-selected="false">SUV (X)</button>
+            <button type="button" class="filter-pill" data-filter="sedan" role="tab" aria-selected="false">Sedan & Coupe</button>
+          </div>
+          <span class="results-count" id="resultsCount">5 vehicles</span>
+        </div>
+
+        <div class="models-grid layout-editorial" id="modelsGrid">
+          <!-- Populated by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BMW i Electric Mobility & Range Estimator -->
+    <section class="section section-electric" id="electric">
+      <div class="container">
+        <div class="electric-layout">
+          <div class="electric-copy reveal">
+            <p class="eyebrow eyebrow-blue">BMW i Electric Mobility</p>
+            <h2 class="section-title">Silent Power. Unmistakably BMW.</h2>
+            <p class="section-desc">
+              Fifth-generation BMW eDrive technology delivers instantaneous torque,
+              high-voltage rapid charging, and long-distance confidence with zero local emissions.
+            </p>
+
+            <div class="electric-stats">
+              <div class="e-stat">
+                <span class="e-stat-val" data-count="625">0</span><span class="e-stat-unit">km</span>
+                <span class="e-stat-label">Max WLTP Range (i7)</span>
+              </div>
+              <div class="e-stat">
+                <span class="e-stat-val" data-count="195">0</span><span class="e-stat-unit">kW</span>
+                <span class="e-stat-label">DC Fast Charging</span>
+              </div>
+              <div class="e-stat">
+                <span class="e-stat-val" data-count="34">0</span><span class="e-stat-unit">min</span>
+                <span class="e-stat-label">10% to 80% Charge</span>
+              </div>
+            </div>
+
+            <div class="electric-preview-card">
+              <img src="assets/model-i7.jpg" alt="BMW i7 xDrive60 all-electric flagship sedan" loading="lazy" />
+              <div class="electric-preview-meta">
+                <span>Featured EV</span>
+                <strong>BMW i7 xDrive60 · 536 hp</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="range-card reveal" aria-label="Interactive Electric Range Estimator">
+            <div class="range-card-head">
+              <div>
+                <span class="range-badge">Interactive Tool</span>
+                <h3>Range Estimator</h3>
+              </div>
+              <select id="rangeModelSelect" class="select-clean" aria-label="Select electric model">
+                <option value="i7">BMW i7 xDrive60</option>
+                <option value="i7m70">BMW i7 M70 xDrive</option>
+              </select>
+            </div>
+
+            <div class="range-display">
+              <span class="range-number" id="estimatedRange">590</span>
+              <span class="range-unit">km estimated</span>
+              <div class="range-bar">
+                <div class="range-bar-fill" id="rangeBarFill"></div>
+              </div>
+              <p class="range-note" id="rangeNote">Optimal conditions · 10%–80% DC charge in ~34 min</p>
+            </div>
+
+            <div class="range-control">
+              <div class="control-label">
+                <label for="tempSlider">Ambient Temperature</label>
+                <span id="tempValue">20°C</span>
+              </div>
+              <input type="range" id="tempSlider" min="-15" max="40" value="20" step="1" />
+              <div class="range-ticks"><span>-15°C</span><span>15°C</span><span>40°C</span></div>
+            </div>
+
+            <div class="range-control">
+              <div class="control-label">
+                <label for="speedSlider">Average Cruising Speed</label>
+                <span id="speedValue">100 km/h</span>
+              </div>
+              <input type="range" id="speedSlider" min="60" max="150" value="100" step="5" />
+              <div class="range-ticks"><span>60 km/h</span><span>105 km/h</span><span>150 km/h</span></div>
+            </div>
+
+            <div class="range-control">
+              <span class="control-label-title">Driving Mode</span>
+              <div class="segmented-control" id="rangeDriveMode">
+                <button type="button" data-mode="efficient" class="seg-btn">Efficient</button>
+                <button type="button" data-mode="comfort" class="seg-btn active">Personal</button>
+                <button type="button" data-mode="sport" class="seg-btn">Sport</button>
+              </div>
+            </div>
+
+            <div class="range-footer">
+              <label class="toggle-check">
+                <input type="checkbox" id="wheelAeroToggle" checked />
+                <span>21" Aerodynamic Wheels (+18 km)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Vehicle Configurator -->
+    <section class="section section-dark" id="configurator">
+      <div class="container">
+        <div class="section-header section-header-dark reveal">
+          <div>
+            <p class="eyebrow">Build Your BMW</p>
+            <h2 class="section-title">Interactive Configurator</h2>
+          </div>
+          <div class="config-model-tabs" id="configModelTabs" role="tablist" aria-label="Choose model to configure">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="config-grid reveal">
+          <!-- Preview Stage -->
+          <div class="config-stage">
+            <div class="config-viewport">
+              <img
+                src="assets/hero-m4.jpg"
+                alt="Configured BMW preview"
+                id="configImage"
+                class="config-img"
+              />
+              <div class="config-color-wash" id="configColorWash" aria-hidden="true"></div>
+              <div class="config-hud-top">
+                <span class="hud-chip" id="configModelBadge">M4 Competition</span>
+                <span class="hud-chip hud-chip-muted" id="configPaintBadge">Brooklyn Grey</span>
+              </div>
+              <div class="config-hud-bottom">
+                <div class="hud-spec">
+                  <span id="configPower">523 hp</span>
+                  <small>Power</small>
+                </div>
+                <div class="hud-spec">
+                  <span id="configAccel">3.4 s</span>
+                  <small>0–100 km/h</small>
+                </div>
+                <div class="hud-spec">
+                  <span id="configDrive">M xDrive</span>
+                  <small>Drivetrain</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Build Summary Strip -->
+            <div class="config-summary-strip">
+              <div>
+                <span class="summary-label">Total Configured Price</span>
+                <div class="summary-price" id="configTotalPrice">$83,200</div>
+              </div>
+              <div class="summary-actions">
+                <button type="button" class="btn btn-outline-light" id="configResetBtn">Reset</button>
+                <button type="button" class="btn btn-primary" id="configRequestBtn">
+                  Request This Build
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options Panel -->
+          <aside class="config-panel" aria-label="Customization options">
+            <div class="config-group">
+              <div class="config-group-head">
+                <h3>Exterior Paint</h3>
+                <span id="selectedPaintPrice">Included</span>
+              </div>
+              <div class="swatch-grid" id="paintSwatches">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-group-head">
+                <h3>Wheels</h3>
+                <span id="selectedWheelPrice">Included</span>
+              </div>
+              <div class="option-list" id="wheelOptions">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-group-head">
+                <h3>Interior Trim</h3>
+                <span id="selectedTrimPrice">Included</span>
+              </div>
+              <div class="swatch-row" id="interiorOptions">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-group-head">
+                <h3>Packages</h3>
+                <span id="selectedPackagesCount">0 selected</span>
+              </div>
+              <div class="package-list" id="packageOptions">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- M Performance Dynamics & Cockpit Craftsmanship -->
+    <section class="section section-carbon" id="m-performance">
+      <div class="container">
+        <div class="m-layout">
+          <div class="m-visual reveal">
+            <img src="assets/interior-cockpit.jpg" alt="BMW Curved Display luxury cockpit interior" loading="lazy" />
+            <div class="m-visual-overlay">
+              <div class="m-stripe" aria-hidden="true">
+                <span class="s-sky"></span>
+                <span class="s-blue"></span>
+                <span class="s-red"></span>
+              </div>
+              <p>BMW Curved Display · Operating System 8.5</p>
+            </div>
+          </div>
+
+          <div class="m-content reveal">
+            <p class="eyebrow">BMW M Engineering</p>
+            <h2 class="section-title">Born on the Track. Tailored to Every Road.</h2>
+            <p class="section-desc">
+              Switch between calibrated chassis and powertrain profiles to feel how
+              adaptive M suspension, steering weight, and throttle mapping transform in milliseconds.
+            </p>
+
+            <div class="drive-mode-tabs" role="tablist" aria-label="M Drive Mode selector">
+              <button type="button" class="m-mode-btn active" data-mmode="road" role="tab" aria-selected="true">ROAD</button>
+              <button type="button" class="m-mode-btn" data-mmode="sport" role="tab" aria-selected="false">SPORT</button>
+              <button type="button" class="m-mode-btn" data-mmode="track" role="tab" aria-selected="false">TRACK</button>
+            </div>
+
+            <div class="telemetry-panel" id="telemetryPanel" aria-live="polite">
+              <div class="telemetry-row">
+                <div class="telemetry-meta">
+                  <span>Engine Response</span>
+                  <strong id="telEngineLabel">Balanced</strong>
+                </div>
+                <div class="telemetry-track"><div class="telemetry-fill" id="telEngineBar"></div></div>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-meta">
+                  <span>Adaptive M Suspension</span>
+                  <strong id="telSuspLabel">Comfort</strong>
+                </div>
+                <div class="telemetry-track"><div class="telemetry-fill" id="telSuspBar"></div></div>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-meta">
+                  <span>Steering Feedback</span>
+                  <strong id="telSteerLabel">Progressive</strong>
+                </div>
+                <div class="telemetry-track"><div class="telemetry-fill" id="telSteerBar"></div></div>
+              </div>
+              <div class="telemetry-row">
+                <div class="telemetry-meta">
+                  <span>Exhaust Acoustics</span>
+                  <strong id="telSoundLabel">Subtle</strong>
+                </div>
+                <div class="telemetry-track"><div class="telemetry-fill" id="telSoundBar"></div></div>
+              </div>
+              <p class="telemetry-desc" id="telDesc">
+                Everyday refinement with quiet cabin acoustics, smooth shifts, and full driver assistance systems engaged.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Timeline -->
+    <section class="section section-light" id="heritage">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow eyebrow-dark">A Century of Innovation</p>
+            <h2 class="section-title">BMW Heritage</h2>
+          </div>
+          <p class="section-desc">
+            Over a hundred years of engineering curiosity, motorsport triumph, and
+            pioneering design that continues to define tomorrow's mobility.
+          </p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-rail" role="tablist" aria-label="BMW historical milestones" id="timelineRail">
+            <!-- Populated by JS -->
+          </div>
+          <div class="timeline-stage" id="timelineStage" aria-live="polite">
+            <div class="timeline-year-bg" id="timelineYearBg">1916</div>
+            <div class="timeline-stage-copy">
+              <span class="timeline-era" id="timelineEra">Munich, Germany</span>
+              <h3 id="timelineTitle">The Beginning of Precision</h3>
+              <p id="timelineDesc"></p>
+            </div>
+            <div class="timeline-stage-media">
+              <img src="assets/model-m8.jpg" alt="BMW heritage milestone showcase" id="timelineImg" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-banner">
+      <div class="container cta-inner reveal">
+        <div>
+          <p class="eyebrow">Experience It Firsthand</p>
+          <h2 class="cta-title">Ready to Take the Wheel?</h2>
+          <p class="cta-desc">
+            Schedule a private showroom visit or road test with your preferred BMW model.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <button type="button" class="btn btn-primary btn-lg" id="ctaBookBtn">
+            Schedule Test Drive
+          </button>
+          <a href="#configurator" class="btn btn-ghost btn-lg">
+            Build Your Own
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand" aria-label="BMW Home">
+            <svg class="bmw-roundel" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <circle cx="32" cy="32" r="30.5" fill="#0d0f12" stroke="#dce1e8" stroke-width="2.5" />
+              <circle cx="32" cy="32" r="20.5" fill="#ffffff" />
+              <path d="M32 32 L32 12 A20 20 0 0 0 12 32 Z" fill="#1c69d4" />
+              <path d="M32 32 L52 32 A20 20 0 0 1 32 52 Z" fill="#1c69d4" />
+              <line x1="32" y1="11.5" x2="32" y2="52.5" stroke="#ffffff" stroke-width="1.4" />
+              <line x1="11.5" y1="32" x2="52.5" y2="32" stroke="#ffffff" stroke-width="1.4" />
+              <text x="32" y="9.2" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4">BMW</text>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">BMW</span>
+              <span class="brand-sub">Concept Showcase</span>
+            </div>
+          </a>
+          <p class="footer-about">
+            Precision German engineering, timeless design, and electrified performance
+            reimagined for the next generation of drivers.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Models</h4>
+          <a href="#models">BMW M4 Competition</a>
+          <a href="#models">BMW i7 xDrive60</a>
+          <a href="#models">BMW X5 M60i</a>
+          <a href="#models">BMW M8 Gran Coupé</a>
+          <a href="#models">BMW Z4 M40i</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <a href="#electric">Electric Mobility</a>
+          <a href="#configurator">Build &amp; Price</a>
+          <a href="#m-performance">M Performance</a>
+          <a href="#heritage">Heritage Timeline</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay Updated</h4>
+          <p class="newsletter-note">Receive concept previews, launch alerts, and driving event invitations.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 BMW Concept Showcase. Built with pure HTML, CSS &amp; JavaScript.</p>
+        <p class="footer-disclaimer">Interactive concept website created for demonstration purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Specs Quick-View Modal -->
+  <div class="modal-backdrop" id="specsModal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="specsModalTitle">
+      <button type="button" class="modal-close" data-close-modal="specsModal" aria-label="Close specifications modal">&times;</button>
+      <div class="specs-modal-body" id="specsModalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Drive / Build Inquiry Modal -->
+  <div class="modal-backdrop" id="testDriveModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testDriveTitle">
+      <button type="button" class="modal-close" data-close-modal="testDriveModal" aria-label="Close booking modal">&times;</button>
+      <div id="testDriveFormWrap">
+        <p class="eyebrow eyebrow-blue">Private Consultation</p>
+        <h2 class="modal-title" id="testDriveTitle">Book a Test Drive</h2>
+        <p class="modal-subtitle">Select your preferred model and dealership to reserve a personalized session.</p>
+
+        <form id="testDriveForm" class="booking-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="tdName">Full Name</label>
+              <input type="text" id="tdName" name="name" placeholder="Alex Mercer" required />
+            </div>
+            <div class="field">
+              <label for="tdEmail">Email Address</label>
+              <input type="email" id="tdEmail" name="email" placeholder="alex@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="tdModel">Preferred Model</label>
+              <select id="tdModel" name="model" required>
+                <option value="BMW M4 Competition">BMW M4 Competition</option>
+                <option value="BMW i7 xDrive60">BMW i7 xDrive60</option>
+                <option value="BMW X5 M60i">BMW X5 M60i</option>
+                <option value="BMW M8 Gran Coupé">BMW M8 Gran Coupé</option>
+                <option value="BMW Z4 M40i">BMW Z4 M40i</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tdDate">Preferred Date</label>
+              <input type="date" id="tdDate" name="date" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tdCenter">BMW Center</label>
+            <select id="tdCenter" name="center">
+              <option value="BMW Welt Munich">BMW Welt Munich</option>
+              <option value="BMW Manhattan Studio">BMW Manhattan Studio</option>
+              <option value="BMW Park Lane London">BMW Park Lane London</option>
+              <option value="BMW Tokyo Bay">BMW Tokyo Bay</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tdNotes">Configuration / Notes (optional)</label>
+            <textarea id="tdNotes" name="notes" rows="2" placeholder="Any trim, paint, or route preferences..."></textarea>
+          </div>
+
+          <p class="form-error" id="tdError" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm Reservation</button>
+        </form>
+      </div>
+
+      <div id="testDriveSuccess" class="booking-success" hidden>
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <h2>Reservation Confirmed</h2>
+        <p id="successSummary"></p>
+        <button type="button" class="btn btn-primary" data-close-modal="testDriveModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    &#8593;
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
